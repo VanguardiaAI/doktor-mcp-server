@@ -5,6 +5,7 @@ MCP Server para buscar médicos verificados en México a través de [doktor.mx](
 [![Stripe Climate](https://img.shields.io/badge/Stripe%20Climate-Contributor-green?logo=stripe)](https://climate.stripe.com/lxWSEo)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![npm version](https://img.shields.io/npm/v/doktor-mcp-server.svg)](https://www.npmjs.com/package/doktor-mcp-server)
+[![MCP Registry](https://img.shields.io/badge/MCP-Registry-blue)](https://registry.modelcontextprotocol.io/servers/io.github.VanguardiaAI/doktor)
 
 ## ¿Qué es esto?
 
