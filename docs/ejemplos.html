@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ejemplos de uso — Doktor MCP Server | doktor.mx</title>
-  <meta name="description" content="Ejemplos prácticos de cómo usar el servidor MCP de doktor.mx para buscar médicos, verificar cédulas y encontrar especialistas por padecimiento.">
+  <meta name="description" content="Ejemplos practicos de como usar el servidor MCP de doktor.mx para buscar medicos, verificar cedulas y encontrar especialistas por padecimiento.">
   <link rel="canonical" href="https://vanguardiaai.github.io/doktor-mcp-server/ejemplos.html">
+  <link rel="icon" href="assets/doktor-icon-color.svg" type="image/svg+xml">
   <meta property="og:title" content="Ejemplos de uso — Doktor MCP Server">
-  <meta property="og:description" content="Aprende a buscar médicos verificados en México desde tu asistente de IA con estos ejemplos prácticos.">
+  <meta property="og:description" content="Aprende a buscar medicos verificados en Mexico desde tu asistente de IA con estos ejemplos practicos.">
   <meta property="og:url" content="https://vanguardiaai.github.io/doktor-mcp-server/ejemplos.html">
   <meta property="og:type" content="article">
   <link rel="stylesheet" href="assets/style.css">
@@ -17,8 +18,7 @@
 <header class="site-header">
   <div class="header-inner">
     <a href="https://doktor.mx" class="logo-link" title="Ir a doktor.mx">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-      doktor.mx
+      <img src="assets/doktor-logo.svg" alt="Doktor.mx" />
     </a>
     <button class="menu-toggle" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Menu">&#9776;</button>
     <nav>
@@ -26,84 +26,95 @@
       <a href="guia-inicio.html">Guia</a>
       <a href="herramientas.html">Herramientas</a>
       <a href="ejemplos.html" class="active">Ejemplos</a>
+      <a href="https://doktor.mx/para-medicos" class="nav-cta">Eres medico?</a>
     </nav>
   </div>
 </header>
 
-<main>
-  <div class="breadcrumb">
-    <a href="index.html">Inicio</a> &rsaquo; Ejemplos
-  </div>
+<div class="breadcrumb" style="max-width:var(--max-width);margin:0 auto;padding:1.5rem 1.5rem 0">
+  <a href="index.html">Inicio</a> &rsaquo; Ejemplos
+</div>
 
-  <section class="hero" style="padding-top:1.5rem">
-    <h1>Ejemplos prácticos</h1>
-    <p>Consultas reales que puedes hacer a tu asistente de IA con el <a href="https://doktor.mx" style="color:var(--primary);font-weight:600">directorio de doktor.mx</a> conectado.</p>
-  </section>
+<section class="page-header">
+  <h1>Ejemplos practicos</h1>
+  <p>Consultas reales que puedes hacer a tu asistente de IA con el <a href="https://doktor.mx">directorio de doktor.mx</a> conectado.</p>
+</section>
+
+<main>
 
   <!-- Ejemplo 1 -->
   <section class="section">
-    <h2>Buscar especialistas por ciudad</h2>
+    <div class="section-header">
+      <img src="assets/images/estetoscopio.webp" alt="" style="width:36px;height:36px">
+      <h2>Buscar especialistas por ciudad</h2>
+    </div>
     <div class="example-block">
-      <div class="prompt">"Busca un cardiólogo en Monterrey"</div>
+      <div class="prompt">"Busca un cardiologo en Monterrey"</div>
       <div class="result">
-        <p>El asistente ejecuta <code>buscar_doctor</code> con los parámetros:</p>
+        <p>El asistente ejecuta <code>buscar_doctor</code> con los parametros:</p>
         <pre><code>buscar_doctor({
   especialidad: "cardiologia",
   ciudad: "monterrey"
 })</code></pre>
-        <p>Devuelve una lista de cardiólogos verificados con:</p>
+        <p>Devuelve una lista de cardiologos verificados con:</p>
         <ul>
           <li>Nombre completo y especialidades</li>
-          <li>Dirección del consultorio</li>
-          <li>Calificación de pacientes</li>
-          <li>Teléfono y enlace al perfil</li>
+          <li>Direccion del consultorio</li>
+          <li>Calificacion de pacientes</li>
+          <li>Telefono y enlace al perfil</li>
         </ul>
       </div>
-      <a href="https://doktor.mx/especialidades/cardiologia" class="link">Ver cardiólogos en doktor.mx &rarr;</a>
+      <a href="https://doktor.mx/especialidades/cardiologia" class="link">Ver cardiologos en doktor.mx &rarr;</a>
     </div>
 
     <div class="example-block">
-      <div class="prompt">"Necesito un oftalmólogo en Guadalajara"</div>
+      <div class="prompt">"Necesito un oftalmologo en Guadalajara"</div>
       <div class="result">
         <pre><code>buscar_doctor({
   especialidad: "oftalmologia",
   ciudad: "guadalajara"
 })</code></pre>
-        <p>Muestra oftalmólogos disponibles en Guadalajara con sus horarios de consulta y precios.</p>
+        <p>Muestra oftalmologos disponibles en Guadalajara con sus horarios de consulta y precios.</p>
       </div>
-      <a href="https://doktor.mx/especialidades/oftalmologia" class="link">Ver oftalmólogos en doktor.mx &rarr;</a>
+      <a href="https://doktor.mx/especialidades/oftalmologia" class="link">Ver oftalmologos en doktor.mx &rarr;</a>
     </div>
   </section>
 
   <!-- Ejemplo 2 -->
   <section class="section">
-    <h2>Verificar cédulas profesionales</h2>
+    <div class="section-header">
+      <img src="assets/images/escudo-candado.webp" alt="" style="width:36px;height:36px">
+      <h2>Verificar cedulas profesionales</h2>
+    </div>
     <div class="example-block">
-      <div class="prompt">"Verifica la cédula profesional número 12345678"</div>
+      <div class="prompt">"Verifica la cedula profesional numero 12345678"</div>
       <div class="result">
         <pre><code>verificar_cedula({ cedula: "12345678" })</code></pre>
         <p>El sistema consulta el registro de la SEP y devuelve:</p>
         <ul>
           <li>Nombre del profesional</li>
-          <li>Institución donde estudió</li>
-          <li>Tipo de cédula (licenciatura, especialidad, etc.)</li>
-          <li>Si la cédula es válida y está vigente</li>
+          <li>Institucion donde estudio</li>
+          <li>Tipo de cedula (licenciatura, especialidad, etc.)</li>
+          <li>Si la cedula es valida y esta vigente</li>
         </ul>
       </div>
     </div>
 
     <div class="example-block">
-      <div class="prompt">"Busca las cédulas de la Dra. María García"</div>
+      <div class="prompt">"Busca las cedulas de la Dra. Maria Garcia"</div>
       <div class="result">
-        <pre><code>verificar_cedula({ nombre: "María García" })</code></pre>
-        <p>Busca todas las cédulas profesionales registradas a nombre de María García, incluyendo cédulas de licenciatura y especialidades.</p>
+        <pre><code>verificar_cedula({ nombre: "Maria Garcia" })</code></pre>
+        <p>Busca todas las cedulas profesionales registradas a nombre de Maria Garcia, incluyendo cedulas de licenciatura y especialidades.</p>
       </div>
     </div>
   </section>
 
   <!-- Ejemplo 3 -->
   <section class="section">
-    <h2>Buscar por padecimiento</h2>
+    <div class="section-header">
+      <img src="assets/images/corazon-pulso.webp" alt="" style="width:36px;height:36px">
+      <h2>Buscar por padecimiento</h2>
+    </div>
     <div class="example-block">
       <div class="prompt">"Necesito un doctor para diabetes en CDMX"</div>
       <div class="result">
@@ -111,29 +122,32 @@
   padecimiento: "diabetes",
   ciudad: "Ciudad de Mexico"
 })</code></pre>
-        <p>El asistente identifica que diabetes es tratada principalmente por endocrinólogos e internistas, y muestra:</p>
+        <p>El asistente identifica que diabetes es tratada principalmente por endocrinologos e internistas, y muestra:</p>
         <ul>
           <li>Especialidades recomendadas para diabetes</li>
-          <li>Artículos de salud sobre diabetes del <a href="https://doktor.mx/blog/pacientes">blog de doktor.mx</a></li>
+          <li>Articulos de salud sobre diabetes del <a href="https://doktor.mx/blog/pacientes">blog de doktor.mx</a></li>
           <li>Doctores disponibles en CDMX que tratan diabetes</li>
         </ul>
       </div>
-      <a href="https://doktor.mx/padecimientos/diabetes" class="link">Información sobre diabetes en doktor.mx &rarr;</a>
+      <a href="https://doktor.mx/padecimientos/diabetes" class="link">Informacion sobre diabetes en doktor.mx &rarr;</a>
     </div>
 
     <div class="example-block">
-      <div class="prompt">"Mi hijo tiene asma, qué especialista necesita?"</div>
+      <div class="prompt">"Mi hijo tiene asma, que especialista necesita?"</div>
       <div class="result">
         <pre><code>buscar_por_padecimiento({ padecimiento: "asma" })</code></pre>
-        <p>Recomienda neumólogos y alergólogos, muestra información sobre el asma y doctores disponibles en todo México.</p>
+        <p>Recomienda neumologos y alergologos, muestra informacion sobre el asma y doctores disponibles en todo Mexico.</p>
       </div>
-      <a href="https://doktor.mx/padecimientos/asma" class="link">Información sobre asma en doktor.mx &rarr;</a>
+      <a href="https://doktor.mx/padecimientos/asma" class="link">Informacion sobre asma en doktor.mx &rarr;</a>
     </div>
   </section>
 
   <!-- Ejemplo 4 -->
   <section class="section">
-    <h2>Filtrar por seguro médico</h2>
+    <div class="section-header">
+      <img src="assets/images/grafica-moneda.webp" alt="" style="width:36px;height:36px">
+      <h2>Filtrar por seguro medico</h2>
+    </div>
     <div class="example-block">
       <div class="prompt">"Doctores que acepten seguro GNP en Guadalajara"</div>
       <div class="result">
@@ -141,12 +155,12 @@
   seguro: "GNP",
   ciudad: "Guadalajara"
 })</code></pre>
-        <p>Lista médicos en Guadalajara que aceptan GNP Seguros, de todas las especialidades.</p>
+        <p>Lista medicos en Guadalajara que aceptan GNP Seguros, de todas las especialidades.</p>
       </div>
     </div>
 
     <div class="example-block">
-      <div class="prompt">"Necesito un traumatólogo que acepte AXA en Puebla"</div>
+      <div class="prompt">"Necesito un traumatologo que acepte AXA en Puebla"</div>
       <div class="result">
         <pre><code>buscar_por_seguro({
   seguro: "AXA",
@@ -160,56 +174,65 @@
 
   <!-- Ejemplo 5 -->
   <section class="section">
-    <h2>Buscar por síntoma</h2>
+    <div class="section-header">
+      <img src="assets/images/cerebro-lupa.webp" alt="" style="width:36px;height:36px">
+      <h2>Buscar por sintoma</h2>
+    </div>
     <div class="example-block">
       <div class="prompt">"Tengo dolor de cabeza frecuente y mareos"</div>
       <div class="result">
         <pre><code>buscar_por_sintoma({
   sintoma: "dolor de cabeza frecuente y mareos"
 })</code></pre>
-        <p>El asistente sugiere posibles condiciones asociadas (migraña, tensión arterial, etc.) y recomienda especialistas como neurólogos. <strong>Siempre incluye un disclaimer médico:</strong> esta información no sustituye una consulta profesional.</p>
+        <p>El asistente sugiere posibles condiciones asociadas (migrana, tension arterial, etc.) y recomienda especialistas como neurologos. <strong>Siempre incluye un disclaimer medico:</strong> esta informacion no sustituye una consulta profesional.</p>
       </div>
     </div>
   </section>
 
   <!-- Ejemplo 6 -->
   <section class="section">
-    <h2>Consultas combinadas</h2>
-    <p>Lo más valioso del MCP es que el asistente puede combinar varias herramientas en una sola conversación:</p>
+    <div class="section-header">
+      <img src="assets/images/secretaria-robot.webp" alt="" style="width:36px;height:36px">
+      <h2>Consultas combinadas</h2>
+    </div>
+    <p>Lo mas valioso del MCP es que el asistente puede combinar varias herramientas en una sola conversacion:</p>
 
     <div class="example-block">
-      <div class="prompt">"Busca un dermatólogo en Monterrey, muéstrame el perfil del mejor calificado y verifica su cédula"</div>
+      <div class="prompt">"Busca un dermatologo en Monterrey, muestrame el perfil del mejor calificado y verifica su cedula"</div>
       <div class="result">
         <p>El asistente ejecuta tres herramientas en secuencia:</p>
         <ol>
-          <li><code>buscar_doctor</code> &mdash; lista dermatólogos en Monterrey</li>
+          <li><code>buscar_doctor</code> &mdash; lista dermatologos en Monterrey</li>
           <li><code>ver_perfil</code> &mdash; obtiene el perfil completo del mejor calificado</li>
-          <li><code>verificar_cedula</code> &mdash; verifica sus cédulas profesionales</li>
+          <li><code>verificar_cedula</code> &mdash; verifica sus cedulas profesionales</li>
         </ol>
-        <p>Todo en una sola conversación, con el contexto completo del médico.</p>
+        <p>Todo en una sola conversacion, con el contexto completo del medico.</p>
       </div>
-      <a href="https://doktor.mx/especialidades/dermatologia" class="link">Ver dermatólogos en doktor.mx &rarr;</a>
+      <a href="https://doktor.mx/especialidades/dermatologia" class="link">Ver dermatologos en doktor.mx &rarr;</a>
     </div>
 
     <div class="example-block">
-      <div class="prompt">"Qué especialidades hay disponibles y cuántos doctores tiene cada una?"</div>
+      <div class="prompt">"Que especialidades hay disponibles y cuantos doctores tiene cada una?"</div>
       <div class="result">
         <pre><code>especialidades_disponibles({})</code></pre>
-        <p>Muestra las <a href="https://doktor.mx/especialidades">48 especialidades médicas</a> con el total de doctores registrados en cada una.</p>
+        <p>Muestra las <a href="https://doktor.mx/especialidades">48 especialidades medicas</a> con el total de doctores registrados en cada una.</p>
       </div>
     </div>
   </section>
 
   <!-- Ejemplo 7 -->
   <section class="section">
-    <h2>Artículos de salud</h2>
+    <div class="section-header">
+      <img src="assets/images/corazon-monitor.webp" alt="" style="width:36px;height:36px">
+      <h2>Articulos de salud</h2>
+    </div>
     <div class="example-block">
-      <div class="prompt">"Dame información sobre prevención de cáncer de mama"</div>
+      <div class="prompt">"Dame informacion sobre prevencion de cancer de mama"</div>
       <div class="result">
         <pre><code>buscar_articulo_salud({
   query: "prevencion cancer de mama"
 })</code></pre>
-        <p>Encuentra artículos del <a href="https://doktor.mx/blog/pacientes">blog médico de doktor.mx</a> sobre prevención, detección temprana y tratamiento, escritos y revisados por especialistas.</p>
+        <p>Encuentra articulos del <a href="https://doktor.mx/blog/pacientes">blog medico de doktor.mx</a> sobre prevencion, deteccion temprana y tratamiento, escritos y revisados por especialistas.</p>
       </div>
     </div>
   </section>
@@ -217,32 +240,33 @@
   <section class="section">
     <h2>Consejos para mejores resultados</h2>
     <ul>
-      <li><strong>Sé específico con la ubicación:</strong> "Monterrey" funciona mejor que "NL" o "Nuevo León"</li>
-      <li><strong>Las especialidades son flexibles:</strong> puedes escribir "cardiología" o "cardiologia", con o sin acentos</li>
-      <li><strong>Combina filtros:</strong> especialidad + ciudad + seguro da los resultados más relevantes</li>
-      <li><strong>Pide perfiles completos:</strong> después de una búsqueda, pide ver el perfil del médico que te interese</li>
-      <li><strong>Verifica siempre:</strong> usa <code>verificar_cedula</code> para confirmar las credenciales de cualquier médico</li>
+      <li><strong>Se especifico con la ubicacion:</strong> "Monterrey" funciona mejor que "NL" o "Nuevo Leon"</li>
+      <li><strong>Las especialidades son flexibles:</strong> puedes escribir "cardiologia" o "cardiologia", con o sin acentos</li>
+      <li><strong>Combina filtros:</strong> especialidad + ciudad + seguro da los resultados mas relevantes</li>
+      <li><strong>Pide perfiles completos:</strong> despues de una busqueda, pide ver el perfil del medico que te interese</li>
+      <li><strong>Verifica siempre:</strong> usa <code>verificar_cedula</code> para confirmar las credenciales de cualquier medico</li>
     </ul>
   </section>
 
   <div class="cta-box">
-    <h3>Encuentra a tu médico ideal</h3>
-    <p>Más de 56,000 médicos verificados en todo México te esperan en el directorio.</p>
+    <h3>Encuentra a tu medico ideal</h3>
+    <p>Mas de 56,000 medicos verificados en todo Mexico te esperan en el directorio.</p>
     <a href="https://doktor.mx" class="cta-btn">Explorar doktor.mx</a>
   </div>
 </main>
 
 <footer class="site-footer">
   <div class="footer-inner">
+    <img src="assets/doktor-logo.svg" alt="Doktor.mx" class="footer-logo">
     <div class="footer-links">
       <a href="https://doktor.mx">doktor.mx</a>
       <a href="https://doktor.mx/especialidades">Especialidades</a>
       <a href="https://doktor.mx/padecimientos">Padecimientos</a>
-      <a href="https://doktor.mx/para-medicos">Para médicos</a>
+      <a href="https://doktor.mx/para-medicos">Para medicos</a>
       <a href="https://github.com/VanguardiaAI/doktor-mcp-server">GitHub</a>
       <a href="https://www.npmjs.com/package/doktor-mcp-server">npm</a>
     </div>
-    <p>Powered by <a href="https://doktor.mx"><strong>doktor.mx</strong></a> &mdash; Directorio médico verificado de México</p>
+    <p>Powered by <a href="https://doktor.mx"><strong>doktor.mx</strong></a> &mdash; Directorio medico verificado de Mexico</p>
   </div>
 </footer>
 

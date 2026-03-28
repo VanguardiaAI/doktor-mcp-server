@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Herramientas MCP — Doktor MCP Server | doktor.mx</title>
-  <meta name="description" content="Referencia completa de las 10 herramientas del servidor MCP de doktor.mx: buscar médicos, verificar cédulas, filtrar por seguro y más.">
+  <meta name="description" content="Referencia completa de las 10 herramientas del servidor MCP de doktor.mx: buscar medicos, verificar cedulas, filtrar por seguro y mas.">
   <link rel="canonical" href="https://vanguardiaai.github.io/doktor-mcp-server/herramientas.html">
+  <link rel="icon" href="assets/doktor-icon-color.svg" type="image/svg+xml">
   <meta property="og:title" content="Herramientas MCP — Doktor MCP Server">
-  <meta property="og:description" content="Documentación detallada de todas las herramientas MCP para buscar médicos verificados en México a través de doktor.mx.">
+  <meta property="og:description" content="Documentacion detallada de todas las herramientas MCP para buscar medicos verificados en Mexico a traves de doktor.mx.">
   <meta property="og:url" content="https://vanguardiaai.github.io/doktor-mcp-server/herramientas.html">
   <meta property="og:type" content="article">
   <link rel="stylesheet" href="assets/style.css">
@@ -17,8 +18,7 @@
 <header class="site-header">
   <div class="header-inner">
     <a href="https://doktor.mx" class="logo-link" title="Ir a doktor.mx">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-      doktor.mx
+      <img src="assets/doktor-logo.svg" alt="Doktor.mx" />
     </a>
     <button class="menu-toggle" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Menu">&#9776;</button>
     <nav>
@@ -26,112 +26,114 @@
       <a href="guia-inicio.html">Guia</a>
       <a href="herramientas.html" class="active">Herramientas</a>
       <a href="ejemplos.html">Ejemplos</a>
+      <a href="https://doktor.mx/para-medicos" class="nav-cta">Eres medico?</a>
     </nav>
   </div>
 </header>
 
-<main>
-  <div class="breadcrumb">
-    <a href="index.html">Inicio</a> &rsaquo; Herramientas MCP
-  </div>
+<div class="breadcrumb" style="max-width:var(--max-width);margin:0 auto;padding:1.5rem 1.5rem 0">
+  <a href="index.html">Inicio</a> &rsaquo; Herramientas MCP
+</div>
 
-  <section class="hero" style="padding-top:1.5rem">
-    <h1>Referencia de herramientas</h1>
-    <p>Las 10 herramientas MCP disponibles para consultar el <a href="https://doktor.mx" style="color:var(--primary);font-weight:600">directorio de doktor.mx</a> desde tu asistente de IA.</p>
-  </section>
+<section class="page-header">
+  <h1>Referencia de herramientas</h1>
+  <p>Las 10 herramientas MCP disponibles para consultar el <a href="https://doktor.mx">directorio de doktor.mx</a> desde tu asistente de IA.</p>
+</section>
+
+<main>
 
   <!-- buscar_doctor -->
   <div class="tool-block" id="buscar_doctor">
     <h3>buscar_doctor</h3>
-    <p class="desc">Busca médicos en el <a href="https://doktor.mx">directorio de doktor.mx</a> por especialidad, ciudad, estado o nombre. Devuelve una lista con especialidades, ubicación, calificaciones, datos de contacto y enlace al perfil.</p>
+    <p class="desc">Busca medicos en el <a href="https://doktor.mx">directorio de doktor.mx</a> por especialidad, ciudad, estado o nombre. Devuelve una lista con especialidades, ubicacion, calificaciones, datos de contacto y enlace al perfil.</p>
     <table class="param-table">
-      <thead><tr><th>Parámetro</th><th>Tipo</th><th>Descripción</th></tr></thead>
+      <thead><tr><th>Parametro</th><th>Tipo</th><th>Descripcion</th></tr></thead>
       <tbody>
-        <tr><td><code>especialidad</code> <span class="badge badge-optional">opcional</span></td><td>string</td><td>Especialidad médica, ej. <code>"cardiologia"</code>, <code>"Pediatria"</code>. <a href="https://doktor.mx/especialidades">Ver especialidades</a></td></tr>
+        <tr><td><code>especialidad</code> <span class="badge badge-optional">opcional</span></td><td>string</td><td>Especialidad medica, ej. <code>"cardiologia"</code>, <code>"Pediatria"</code>. <a href="https://doktor.mx/especialidades">Ver especialidades</a></td></tr>
         <tr><td><code>ciudad</code> <span class="badge badge-optional">opcional</span></td><td>string</td><td>Ciudad, ej. <code>"monterrey"</code>, <code>"Guadalajara"</code></td></tr>
         <tr><td><code>estado</code> <span class="badge badge-optional">opcional</span></td><td>string</td><td>Estado, ej. <code>"nuevo-leon"</code>, <code>"Jalisco"</code></td></tr>
-        <tr><td><code>nombre</code> <span class="badge badge-optional">opcional</span></td><td>string</td><td>Nombre del médico, ej. <code>"Juan Perez"</code></td></tr>
+        <tr><td><code>nombre</code> <span class="badge badge-optional">opcional</span></td><td>string</td><td>Nombre del medico, ej. <code>"Juan Perez"</code></td></tr>
         <tr><td><code>limit</code> <span class="badge badge-optional">opcional</span></td><td>number</td><td>Cantidad de resultados (1-50, default 10)</td></tr>
       </tbody>
     </table>
-    <h4 style="margin-top:1rem;font-size:.95rem">Ejemplo de uso</h4>
-    <pre><code>// "Busca cardiólogos en Monterrey"
+    <h4 style="margin-top:1rem;font-size:.9rem;font-weight:600">Ejemplo de uso</h4>
+    <pre><code>// "Busca cardiologos en Monterrey"
 buscar_doctor({ especialidad: "cardiologia", ciudad: "monterrey" })</code></pre>
-    <p style="font-size:.9rem;margin-top:.5rem"><a href="https://doktor.mx/especialidades/cardiologia">Ver cardiólogos en doktor.mx &rarr;</a></p>
+    <p style="font-size:.88rem;margin-top:.5rem"><a href="https://doktor.mx/especialidades/cardiologia">Ver cardiologos en doktor.mx &rarr;</a></p>
   </div>
 
   <!-- ver_perfil -->
   <div class="tool-block" id="ver_perfil">
     <h3>ver_perfil</h3>
-    <p class="desc">Obtiene el perfil completo de un médico en <a href="https://doktor.mx">doktor.mx</a>: biografía, especialidades, consultorios con direcciones y horarios, precios, seguros aceptados, reseñas de pacientes y si tiene asistente de agendado con IA.</p>
+    <p class="desc">Obtiene el perfil completo de un medico en <a href="https://doktor.mx">doktor.mx</a>: biografia, especialidades, consultorios con direcciones y horarios, precios, seguros aceptados, resenas de pacientes y si tiene asistente de agendado con IA.</p>
     <table class="param-table">
-      <thead><tr><th>Parámetro</th><th>Tipo</th><th>Descripción</th></tr></thead>
+      <thead><tr><th>Parametro</th><th>Tipo</th><th>Descripcion</th></tr></thead>
       <tbody>
-        <tr><td><code>slug</code> <span class="badge badge-required">requerido</span></td><td>string</td><td>Slug del URL del médico, ej. <code>"dr-juan-perez-monterrey"</code></td></tr>
+        <tr><td><code>slug</code> <span class="badge badge-required">requerido</span></td><td>string</td><td>Slug del URL del medico, ej. <code>"dr-juan-perez-monterrey"</code></td></tr>
       </tbody>
     </table>
-    <h4 style="margin-top:1rem;font-size:.95rem">Ejemplo de uso</h4>
-    <pre><code>// Ver perfil de un médico específico
+    <h4 style="margin-top:1rem;font-size:.9rem;font-weight:600">Ejemplo de uso</h4>
+    <pre><code>// Ver perfil de un medico especifico
 ver_perfil({ slug: "dr-juan-perez-monterrey" })</code></pre>
-    <p style="font-size:.9rem;margin-top:.5rem">Los resultados de <code>buscar_doctor</code> incluyen el slug de cada médico para que puedas consultar su perfil completo.</p>
+    <p style="font-size:.88rem;margin-top:.5rem;color:var(--text-light)">Los resultados de <code>buscar_doctor</code> incluyen el slug de cada medico para que puedas consultar su perfil completo.</p>
   </div>
 
   <!-- verificar_cedula -->
   <div class="tool-block" id="verificar_cedula">
     <h3>verificar_cedula</h3>
-    <p class="desc">Verifica si un médico tiene cédula profesional validada por la SEP (Secretaría de Educación Pública de México). Puedes buscar por número de cédula o por nombre del profesional.</p>
+    <p class="desc">Verifica si un medico tiene cedula profesional validada por la SEP (Secretaria de Educacion Publica de Mexico). Puedes buscar por numero de cedula o por nombre del profesional.</p>
     <table class="param-table">
-      <thead><tr><th>Parámetro</th><th>Tipo</th><th>Descripción</th></tr></thead>
+      <thead><tr><th>Parametro</th><th>Tipo</th><th>Descripcion</th></tr></thead>
       <tbody>
-        <tr><td><code>cedula</code> <span class="badge badge-optional">opcional</span></td><td>string</td><td>Número de cédula profesional</td></tr>
-        <tr><td><code>nombre</code> <span class="badge badge-optional">opcional</span></td><td>string</td><td>Nombre del médico a buscar, ej. <code>"Juan Perez"</code></td></tr>
+        <tr><td><code>cedula</code> <span class="badge badge-optional">opcional</span></td><td>string</td><td>Numero de cedula profesional</td></tr>
+        <tr><td><code>nombre</code> <span class="badge badge-optional">opcional</span></td><td>string</td><td>Nombre del medico a buscar, ej. <code>"Juan Perez"</code></td></tr>
       </tbody>
     </table>
-    <p style="font-size:.9rem;color:var(--text-light)">Debes proporcionar al menos uno: <code>cedula</code> o <code>nombre</code>.</p>
-    <h4 style="margin-top:1rem;font-size:.95rem">Ejemplo de uso</h4>
-    <pre><code>// Verificar por número de cédula
+    <p style="font-size:.88rem;color:var(--text-light)">Debes proporcionar al menos uno: <code>cedula</code> o <code>nombre</code>.</p>
+    <h4 style="margin-top:1rem;font-size:.9rem;font-weight:600">Ejemplo de uso</h4>
+    <pre><code>// Verificar por numero de cedula
 verificar_cedula({ cedula: "12345678" })
 
-// Buscar cédulas por nombre
-verificar_cedula({ nombre: "María García López" })</code></pre>
-    <p style="font-size:.9rem;margin-top:.5rem">Los médicos en <a href="https://doktor.mx">doktor.mx</a> con cédula verificada muestran una insignia de verificación en su perfil.</p>
+// Buscar cedulas por nombre
+verificar_cedula({ nombre: "Maria Garcia Lopez" })</code></pre>
+    <p style="font-size:.88rem;margin-top:.5rem">Los medicos en <a href="https://doktor.mx">doktor.mx</a> con cedula verificada muestran una insignia de verificacion en su perfil.</p>
   </div>
 
   <!-- buscar_por_padecimiento -->
   <div class="tool-block" id="buscar_por_padecimiento">
     <h3>buscar_por_padecimiento</h3>
-    <p class="desc">A partir de una condición médica o enfermedad, encuentra qué especialistas la tratan y muestra médicos disponibles en <a href="https://doktor.mx">doktor.mx</a>. Incluye especialidades recomendadas, artículos de salud relacionados y doctores que pueden atender el padecimiento.</p>
+    <p class="desc">A partir de una condicion medica o enfermedad, encuentra que especialistas la tratan y muestra medicos disponibles en <a href="https://doktor.mx">doktor.mx</a>. Incluye especialidades recomendadas, articulos de salud relacionados y doctores que pueden atender el padecimiento.</p>
     <table class="param-table">
-      <thead><tr><th>Parámetro</th><th>Tipo</th><th>Descripción</th></tr></thead>
+      <thead><tr><th>Parametro</th><th>Tipo</th><th>Descripcion</th></tr></thead>
       <tbody>
-        <tr><td><code>padecimiento</code> <span class="badge badge-required">requerido</span></td><td>string</td><td>Condición o enfermedad, ej. <code>"diabetes"</code>, <code>"hipertension"</code>, <code>"dolor de espalda"</code></td></tr>
+        <tr><td><code>padecimiento</code> <span class="badge badge-required">requerido</span></td><td>string</td><td>Condicion o enfermedad, ej. <code>"diabetes"</code>, <code>"hipertension"</code>, <code>"dolor de espalda"</code></td></tr>
         <tr><td><code>ciudad</code> <span class="badge badge-optional">opcional</span></td><td>string</td><td>Filtrar por ciudad</td></tr>
         <tr><td><code>estado</code> <span class="badge badge-optional">opcional</span></td><td>string</td><td>Filtrar por estado</td></tr>
         <tr><td><code>limit</code> <span class="badge badge-optional">opcional</span></td><td>number</td><td>Cantidad de resultados (1-30, default 10)</td></tr>
       </tbody>
     </table>
-    <h4 style="margin-top:1rem;font-size:.95rem">Ejemplo de uso</h4>
+    <h4 style="margin-top:1rem;font-size:.9rem;font-weight:600">Ejemplo de uso</h4>
     <pre><code>// "Busca especialistas en diabetes en CDMX"
 buscar_por_padecimiento({
   padecimiento: "diabetes",
   ciudad: "Ciudad de Mexico"
 })</code></pre>
-    <p style="font-size:.9rem;margin-top:.5rem"><a href="https://doktor.mx/padecimientos/diabetes">Ver información sobre diabetes en doktor.mx &rarr;</a></p>
+    <p style="font-size:.88rem;margin-top:.5rem"><a href="https://doktor.mx/padecimientos/diabetes">Ver informacion sobre diabetes en doktor.mx &rarr;</a></p>
   </div>
 
   <!-- buscar_por_sintoma -->
   <div class="tool-block" id="buscar_por_sintoma">
     <h3>buscar_por_sintoma</h3>
-    <p class="desc">A partir de un síntoma, sugiere posibles padecimientos y especialistas en <a href="https://doktor.mx">doktor.mx</a>. Siempre incluye un disclaimer médico. No proporciona diagnósticos.</p>
+    <p class="desc">A partir de un sintoma, sugiere posibles padecimientos y especialistas en <a href="https://doktor.mx">doktor.mx</a>. Siempre incluye un disclaimer medico. No proporciona diagnosticos.</p>
     <table class="param-table">
-      <thead><tr><th>Parámetro</th><th>Tipo</th><th>Descripción</th></tr></thead>
+      <thead><tr><th>Parametro</th><th>Tipo</th><th>Descripcion</th></tr></thead>
       <tbody>
-        <tr><td><code>sintoma</code> <span class="badge badge-required">requerido</span></td><td>string</td><td>Síntoma a buscar, ej. <code>"dolor de cabeza"</code>, <code>"fiebre"</code>, <code>"mareos"</code></td></tr>
+        <tr><td><code>sintoma</code> <span class="badge badge-required">requerido</span></td><td>string</td><td>Sintoma a buscar, ej. <code>"dolor de cabeza"</code>, <code>"fiebre"</code>, <code>"mareos"</code></td></tr>
         <tr><td><code>ciudad</code> <span class="badge badge-optional">opcional</span></td><td>string</td><td>Filtrar doctores por ciudad</td></tr>
         <tr><td><code>limit</code> <span class="badge badge-optional">opcional</span></td><td>number</td><td>Cantidad de resultados (1-20, default 10)</td></tr>
       </tbody>
     </table>
-    <h4 style="margin-top:1rem;font-size:.95rem">Ejemplo de uso</h4>
+    <h4 style="margin-top:1rem;font-size:.9rem;font-weight:600">Ejemplo de uso</h4>
     <pre><code>// "Tengo dolor de cabeza frecuente"
 buscar_por_sintoma({ sintoma: "dolor de cabeza frecuente" })</code></pre>
   </div>
@@ -139,9 +141,9 @@ buscar_por_sintoma({ sintoma: "dolor de cabeza frecuente" })</code></pre>
   <!-- buscar_por_seguro -->
   <div class="tool-block" id="buscar_por_seguro">
     <h3>buscar_por_seguro</h3>
-    <p class="desc">Busca médicos en <a href="https://doktor.mx">doktor.mx</a> que acepten un seguro médico específico. Se puede combinar con especialidad y ciudad para resultados más precisos.</p>
+    <p class="desc">Busca medicos en <a href="https://doktor.mx">doktor.mx</a> que acepten un seguro medico especifico. Se puede combinar con especialidad y ciudad para resultados mas precisos.</p>
     <table class="param-table">
-      <thead><tr><th>Parámetro</th><th>Tipo</th><th>Descripción</th></tr></thead>
+      <thead><tr><th>Parametro</th><th>Tipo</th><th>Descripcion</th></tr></thead>
       <tbody>
         <tr><td><code>seguro</code> <span class="badge badge-required">requerido</span></td><td>string</td><td>Aseguradora, ej. <code>"GNP"</code>, <code>"AXA"</code>, <code>"Mapfre"</code>, <code>"MetLife"</code></td></tr>
         <tr><td><code>especialidad</code> <span class="badge badge-optional">opcional</span></td><td>string</td><td>Filtrar por especialidad</td></tr>
@@ -149,7 +151,7 @@ buscar_por_sintoma({ sintoma: "dolor de cabeza frecuente" })</code></pre>
         <tr><td><code>limit</code> <span class="badge badge-optional">opcional</span></td><td>number</td><td>Cantidad de resultados (1-30, default 10)</td></tr>
       </tbody>
     </table>
-    <h4 style="margin-top:1rem;font-size:.95rem">Ejemplo de uso</h4>
+    <h4 style="margin-top:1rem;font-size:.9rem;font-weight:600">Ejemplo de uso</h4>
     <pre><code>// "Doctores que acepten GNP en Guadalajara"
 buscar_por_seguro({
   seguro: "GNP",
@@ -160,73 +162,74 @@ buscar_por_seguro({
   <!-- buscar_articulo_salud -->
   <div class="tool-block" id="buscar_articulo_salud">
     <h3>buscar_articulo_salud</h3>
-    <p class="desc">Busca artículos de salud en el <a href="https://doktor.mx/blog/pacientes">blog de doktor.mx</a> sobre padecimientos, tratamientos, síntomas y prevención. Devuelve artículos con título, resumen y enlace.</p>
+    <p class="desc">Busca articulos de salud en el <a href="https://doktor.mx/blog/pacientes">blog de doktor.mx</a> sobre padecimientos, tratamientos, sintomas y prevencion. Devuelve articulos con titulo, resumen y enlace.</p>
     <table class="param-table">
-      <thead><tr><th>Parámetro</th><th>Tipo</th><th>Descripción</th></tr></thead>
+      <thead><tr><th>Parametro</th><th>Tipo</th><th>Descripcion</th></tr></thead>
       <tbody>
-        <tr><td><code>query</code> <span class="badge badge-required">requerido</span></td><td>string</td><td>Búsqueda, ej. <code>"diabetes"</code>, <code>"dolor de cabeza tratamiento"</code>, <code>"prevencion cancer"</code></td></tr>
+        <tr><td><code>query</code> <span class="badge badge-required">requerido</span></td><td>string</td><td>Busqueda, ej. <code>"diabetes"</code>, <code>"dolor de cabeza tratamiento"</code>, <code>"prevencion cancer"</code></td></tr>
         <tr><td><code>limit</code> <span class="badge badge-optional">opcional</span></td><td>number</td><td>Cantidad de resultados (1-20, default 10)</td></tr>
       </tbody>
     </table>
-    <h4 style="margin-top:1rem;font-size:.95rem">Ejemplo de uso</h4>
-    <pre><code>// "Artículos sobre prevención de diabetes"
+    <h4 style="margin-top:1rem;font-size:.9rem;font-weight:600">Ejemplo de uso</h4>
+    <pre><code>// "Articulos sobre prevencion de diabetes"
 buscar_articulo_salud({ query: "prevencion diabetes" })</code></pre>
-    <p style="font-size:.9rem;margin-top:.5rem"><a href="https://doktor.mx/blog/pacientes">Explorar artículos de salud en doktor.mx &rarr;</a></p>
+    <p style="font-size:.88rem;margin-top:.5rem"><a href="https://doktor.mx/blog/pacientes">Explorar articulos de salud en doktor.mx &rarr;</a></p>
   </div>
 
   <!-- especialidades_disponibles -->
   <div class="tool-block" id="especialidades_disponibles">
     <h3>especialidades_disponibles</h3>
-    <p class="desc">Lista todas las <a href="https://doktor.mx/especialidades">especialidades médicas disponibles en doktor.mx</a> con el número de médicos registrados en cada una. Útil para descubrir qué especialidades están disponibles antes de hacer una búsqueda.</p>
-    <p style="font-size:.9rem;color:var(--text-light)">No requiere parámetros.</p>
-    <h4 style="margin-top:1rem;font-size:.95rem">Ejemplo de uso</h4>
-    <pre><code>// "¿Qué especialidades hay disponibles?"
+    <p class="desc">Lista todas las <a href="https://doktor.mx/especialidades">especialidades medicas disponibles en doktor.mx</a> con el numero de medicos registrados en cada una. Util para descubrir que especialidades estan disponibles antes de hacer una busqueda.</p>
+    <p style="font-size:.88rem;color:var(--text-light)">No requiere parametros.</p>
+    <h4 style="margin-top:1rem;font-size:.9rem;font-weight:600">Ejemplo de uso</h4>
+    <pre><code>// "Que especialidades hay disponibles?"
 especialidades_disponibles({})</code></pre>
   </div>
 
   <!-- ciudades_disponibles -->
   <div class="tool-block" id="ciudades_disponibles">
     <h3>ciudades_disponibles</h3>
-    <p class="desc">Lista las ciudades de México que tienen médicos registrados en <a href="https://doktor.mx">doktor.mx</a>. Se puede filtrar por estado.</p>
+    <p class="desc">Lista las ciudades de Mexico que tienen medicos registrados en <a href="https://doktor.mx">doktor.mx</a>. Se puede filtrar por estado.</p>
     <table class="param-table">
-      <thead><tr><th>Parámetro</th><th>Tipo</th><th>Descripción</th></tr></thead>
+      <thead><tr><th>Parametro</th><th>Tipo</th><th>Descripcion</th></tr></thead>
       <tbody>
         <tr><td><code>estado</code> <span class="badge badge-optional">opcional</span></td><td>string</td><td>Filtrar por estado, ej. <code>"nuevo-leon"</code>, <code>"Jalisco"</code></td></tr>
       </tbody>
     </table>
-    <h4 style="margin-top:1rem;font-size:.95rem">Ejemplo de uso</h4>
-    <pre><code>// "¿En qué ciudades de Jalisco hay doctores?"
+    <h4 style="margin-top:1rem;font-size:.9rem;font-weight:600">Ejemplo de uso</h4>
+    <pre><code>// "En que ciudades de Jalisco hay doctores?"
 ciudades_disponibles({ estado: "Jalisco" })</code></pre>
   </div>
 
   <!-- estados_disponibles -->
   <div class="tool-block" id="estados_disponibles">
     <h3>estados_disponibles</h3>
-    <p class="desc">Lista los estados de México que tienen médicos registrados en <a href="https://doktor.mx">doktor.mx</a>, con el total de médicos en cada estado.</p>
-    <p style="font-size:.9rem;color:var(--text-light)">No requiere parámetros.</p>
-    <h4 style="margin-top:1rem;font-size:.95rem">Ejemplo de uso</h4>
-    <pre><code>// "¿En qué estados hay doctores registrados?"
+    <p class="desc">Lista los estados de Mexico que tienen medicos registrados en <a href="https://doktor.mx">doktor.mx</a>, con el total de medicos en cada estado.</p>
+    <p style="font-size:.88rem;color:var(--text-light)">No requiere parametros.</p>
+    <h4 style="margin-top:1rem;font-size:.9rem;font-weight:600">Ejemplo de uso</h4>
+    <pre><code>// "En que estados hay doctores registrados?"
 estados_disponibles({})</code></pre>
   </div>
 
   <div class="cta-box">
-    <h3>Eres médico? Aparece en los resultados de IA</h3>
-    <p>Tu perfil en doktor.mx se muestra automáticamente cuando pacientes buscan médicos a través de Claude, ChatGPT y otros asistentes.</p>
+    <h3>Eres medico? Aparece en los resultados de IA</h3>
+    <p>Tu perfil en doktor.mx se muestra automaticamente cuando pacientes buscan medicos a traves de Claude, ChatGPT y otros asistentes.</p>
     <a href="https://doktor.mx/para-medicos" class="cta-btn">Registrarme en doktor.mx</a>
   </div>
 </main>
 
 <footer class="site-footer">
   <div class="footer-inner">
+    <img src="assets/doktor-logo.svg" alt="Doktor.mx" class="footer-logo">
     <div class="footer-links">
       <a href="https://doktor.mx">doktor.mx</a>
       <a href="https://doktor.mx/especialidades">Especialidades</a>
       <a href="https://doktor.mx/padecimientos">Padecimientos</a>
-      <a href="https://doktor.mx/para-medicos">Para médicos</a>
+      <a href="https://doktor.mx/para-medicos">Para medicos</a>
       <a href="https://github.com/VanguardiaAI/doktor-mcp-server">GitHub</a>
       <a href="https://www.npmjs.com/package/doktor-mcp-server">npm</a>
     </div>
-    <p>Powered by <a href="https://doktor.mx"><strong>doktor.mx</strong></a> &mdash; Directorio médico verificado de México</p>
+    <p>Powered by <a href="https://doktor.mx"><strong>doktor.mx</strong></a> &mdash; Directorio medico verificado de Mexico</p>
   </div>
 </footer>
 

@@ -6,6 +6,7 @@
   <title>Doktor MCP Server — Busca médicos verificados desde tu IA | doktor.mx</title>
   <meta name="description" content="Documentación del servidor MCP de doktor.mx. Conecta Claude, ChatGPT y otros asistentes de IA con 56,000+ médicos verificados en México.">
   <link rel="canonical" href="https://vanguardiaai.github.io/doktor-mcp-server/">
+  <link rel="icon" href="assets/doktor-icon-color.svg" type="image/svg+xml">
   <meta property="og:title" content="Doktor MCP Server — Documentación">
   <meta property="og:description" content="Conecta tu asistente de IA con el directorio médico más completo de México. 56,000+ médicos, 16,000+ cédulas verificadas.">
   <meta property="og:url" content="https://vanguardiaai.github.io/doktor-mcp-server/">
@@ -48,8 +49,7 @@
 <header class="site-header">
   <div class="header-inner">
     <a href="https://doktor.mx" class="logo-link" title="Ir a doktor.mx">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-      doktor.mx
+      <img src="assets/doktor-logo.svg" alt="Doktor.mx" />
     </a>
     <button class="menu-toggle" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Menu">&#9776;</button>
     <nav>
@@ -57,42 +57,46 @@
       <a href="guia-inicio.html">Guia</a>
       <a href="herramientas.html">Herramientas</a>
       <a href="ejemplos.html">Ejemplos</a>
+      <a href="https://doktor.mx/para-medicos" class="nav-cta">Eres medico?</a>
     </nav>
   </div>
 </header>
 
+<section class="hero-section">
+  <h1>Busca medicos verificados<br>desde tu <span>asistente de IA</span></h1>
+  <p class="subtitle">Conecta Claude, ChatGPT y otros asistentes con el <a href="https://doktor.mx">directorio medico de doktor.mx</a> mediante el protocolo MCP.</p>
+</section>
+
+<div class="stats">
+  <div class="stat-card">
+    <span class="number">56,000+</span>
+    <span class="label">Medicos registrados</span>
+  </div>
+  <div class="stat-card">
+    <span class="number">16,000+</span>
+    <span class="label">Cedulas verificadas</span>
+  </div>
+  <div class="stat-card">
+    <span class="number">48</span>
+    <span class="label">Especialidades</span>
+  </div>
+  <div class="stat-card">
+    <span class="number">32</span>
+    <span class="label">Estados de Mexico</span>
+  </div>
+</div>
+
 <main>
-  <section class="hero">
-    <h1>Busca médicos verificados desde tu asistente de IA</h1>
-    <p>Conecta Claude, ChatGPT y otros asistentes con el <a href="https://doktor.mx" style="color:var(--primary);font-weight:600">directorio médico de doktor.mx</a> mediante el protocolo MCP.</p>
-  </section>
-
-  <section class="stats">
-    <div class="stat-card">
-      <span class="number">56,000+</span>
-      <span class="label">Médicos registrados</span>
-    </div>
-    <div class="stat-card">
-      <span class="number">16,000+</span>
-      <span class="label">Cédulas verificadas</span>
-    </div>
-    <div class="stat-card">
-      <span class="number">48</span>
-      <span class="label">Especialidades</span>
-    </div>
-    <div class="stat-card">
-      <span class="number">32</span>
-      <span class="label">Estados de México</span>
-    </div>
-  </section>
-
   <section class="section">
-    <h2>Instalación en 1 minuto</h2>
-    <p>No requiere API key. La API de <a href="https://doktor.mx">doktor.mx</a> es pública y gratuita.</p>
+    <div class="section-header">
+      <img src="assets/images/calendario-smart.webp" alt="">
+      <h2>Instalacion en 1 minuto</h2>
+    </div>
+    <p>No requiere API key. La API de <a href="https://doktor.mx">doktor.mx</a> es publica y gratuita.</p>
 
     <div class="install-option">
       <h4>Claude Desktop</h4>
-      <p>Agrega esta configuración a tu <code>claude_desktop_config.json</code>:</p>
+      <p style="font-size:.9rem;color:var(--text-light);margin-bottom:.5rem">Agrega esta configuracion a tu <code>claude_desktop_config.json</code>:</p>
       <pre><code>{
   "mcpServers": {
     "doktor": {
@@ -108,77 +112,93 @@
       <pre><code>claude mcp add doktor -- npx doktor-mcp-server</code></pre>
     </div>
 
-    <p><a href="guia-inicio.html">Ver guía completa de instalación &rarr;</a></p>
+    <p><a href="guia-inicio.html" class="pill-link">Ver guia completa de instalacion &rarr;</a></p>
   </section>
 
   <section class="section">
-    <h2>Funcionalidades</h2>
-    <div class="cards">
-      <a href="herramientas.html#buscar_doctor" class="card">
-        <h3>Buscar médicos</h3>
-        <p>Encuentra doctores por especialidad, ciudad, estado o nombre en todo México.</p>
+    <div class="section-header">
+      <img src="assets/images/cerebro-ondas.webp" alt="">
+      <h2>Funcionalidades</h2>
+    </div>
+    <div class="features">
+      <a href="herramientas.html#buscar_doctor" class="feature-card">
+        <img src="assets/images/estetoscopio.webp" alt="" class="icon-3d">
+        <h3>Buscar medicos</h3>
+        <p>Encuentra doctores por especialidad, ciudad, estado o nombre en todo Mexico.</p>
       </a>
-      <a href="herramientas.html#verificar_cedula" class="card">
-        <h3>Verificar cédulas</h3>
-        <p>Confirma que un médico tiene cédula profesional validada por la SEP.</p>
+      <a href="herramientas.html#verificar_cedula" class="feature-card">
+        <img src="assets/images/escudo-candado.webp" alt="" class="icon-3d">
+        <h3>Verificar cedulas</h3>
+        <p>Confirma que un medico tiene cedula profesional validada por la SEP.</p>
       </a>
-      <a href="herramientas.html#buscar_por_padecimiento" class="card">
+      <a href="herramientas.html#buscar_por_padecimiento" class="feature-card">
+        <img src="assets/images/corazon-pulso.webp" alt="" class="icon-3d">
         <h3>Buscar por padecimiento</h3>
-        <p>Encuentra especialistas para una condición médica o enfermedad específica.</p>
+        <p>Encuentra especialistas para una condicion medica o enfermedad especifica.</p>
       </a>
-      <a href="herramientas.html#buscar_por_seguro" class="card">
+      <a href="herramientas.html#buscar_por_seguro" class="feature-card">
+        <img src="assets/images/grafica-moneda.webp" alt="" class="icon-3d">
         <h3>Filtrar por seguro</h3>
-        <p>Busca doctores que acepten tu aseguradora: GNP, AXA, Mapfre y más.</p>
+        <p>Busca doctores que acepten tu aseguradora: GNP, AXA, Mapfre y mas.</p>
       </a>
-      <a href="herramientas.html#ver_perfil" class="card">
+      <a href="herramientas.html#ver_perfil" class="feature-card">
+        <img src="assets/images/expediente-digital.webp" alt="" class="icon-3d">
         <h3>Perfiles completos</h3>
-        <p>Consulta biografía, horarios, precios, seguros aceptados y reseñas de pacientes.</p>
+        <p>Consulta biografia, horarios, precios, seguros aceptados y resenas.</p>
       </a>
-      <a href="herramientas.html#buscar_articulo_salud" class="card">
-        <h3>Artículos de salud</h3>
-        <p>Accede a contenido médico sobre padecimientos, tratamientos y prevención.</p>
+      <a href="herramientas.html#buscar_articulo_salud" class="feature-card">
+        <img src="assets/images/cerebro-lupa.webp" alt="" class="icon-3d">
+        <h3>Articulos de salud</h3>
+        <p>Accede a contenido medico sobre padecimientos, tratamientos y prevencion.</p>
       </a>
     </div>
-    <p><a href="herramientas.html">Ver documentación completa de herramientas &rarr;</a></p>
+    <p style="text-align:center;margin-top:1rem"><a href="herramientas.html" class="pill-link">Ver documentacion completa &rarr;</a></p>
   </section>
 
   <section class="section">
-    <h2>Ejemplo rápido</h2>
+    <div class="section-header">
+      <img src="assets/images/robot-whatsapp.webp" alt="">
+      <h2>Ejemplo rapido</h2>
+    </div>
     <div class="example-block">
-      <div class="prompt">"Busca un cardiólogo en Monterrey con buenas reseñas"</div>
-      <div class="result">El asistente usa <code>buscar_doctor</code> para consultar el directorio de <a href="https://doktor.mx/especialidades/cardiologia">cardiólogos en doktor.mx</a> y devuelve los resultados con calificaciones, dirección y datos de contacto.</div>
-      <a href="ejemplos.html" class="link">Más ejemplos &rarr;</a>
+      <div class="prompt">"Busca un cardiologo en Monterrey con buenas resenas"</div>
+      <div class="result">El asistente usa <code>buscar_doctor</code> para consultar el directorio de <a href="https://doktor.mx/especialidades/cardiologia">cardiologos en doktor.mx</a> y devuelve los resultados con calificaciones, direccion y datos de contacto.</div>
+      <a href="ejemplos.html" class="link">Mas ejemplos &rarr;</a>
     </div>
   </section>
 
   <section class="section">
-    <h2>Explora el directorio</h2>
-    <p>El servidor MCP se alimenta del directorio médico más completo de México. Explora directamente en <a href="https://doktor.mx">doktor.mx</a>:</p>
+    <div class="section-header">
+      <img src="assets/images/busca-medicos-ciudad.webp" alt="">
+      <h2>Explora el directorio</h2>
+    </div>
+    <p>El servidor MCP se alimenta del directorio medico mas completo de Mexico. Explora directamente en <a href="https://doktor.mx">doktor.mx</a>:</p>
     <ul>
-      <li><a href="https://doktor.mx/especialidades">48 especialidades médicas</a> con miles de doctores verificados</li>
-      <li><a href="https://doktor.mx/padecimientos">540+ padecimientos</a> con información detallada y especialistas recomendados</li>
-      <li><a href="https://doktor.mx/blog/pacientes">Artículos de salud para pacientes</a> escritos y revisados por médicos</li>
+      <li><a href="https://doktor.mx/especialidades">48 especialidades medicas</a> con miles de doctores verificados</li>
+      <li><a href="https://doktor.mx/padecimientos">540+ padecimientos</a> con informacion detallada y especialistas recomendados</li>
+      <li><a href="https://doktor.mx/blog/pacientes">Articulos de salud para pacientes</a> escritos y revisados por medicos</li>
     </ul>
   </section>
 
   <div class="cta-box">
-    <h3>Eres médico? Registra tu consultorio</h3>
-    <p>Aparece en el directorio y recibe pacientes a través de asistentes de IA.</p>
+    <h3>Eres medico? Registra tu consultorio</h3>
+    <p>Aparece en el directorio y recibe pacientes a traves de asistentes de IA.</p>
     <a href="https://doktor.mx/para-medicos" class="cta-btn">Registrarme en doktor.mx</a>
   </div>
 </main>
 
 <footer class="site-footer">
   <div class="footer-inner">
+    <img src="assets/doktor-logo.svg" alt="Doktor.mx" class="footer-logo">
     <div class="footer-links">
       <a href="https://doktor.mx">doktor.mx</a>
       <a href="https://doktor.mx/especialidades">Especialidades</a>
       <a href="https://doktor.mx/padecimientos">Padecimientos</a>
-      <a href="https://doktor.mx/para-medicos">Para médicos</a>
+      <a href="https://doktor.mx/para-medicos">Para medicos</a>
       <a href="https://github.com/VanguardiaAI/doktor-mcp-server">GitHub</a>
       <a href="https://www.npmjs.com/package/doktor-mcp-server">npm</a>
     </div>
-    <p>Powered by <a href="https://doktor.mx"><strong>doktor.mx</strong></a> &mdash; Directorio médico verificado de México</p>
+    <p>Powered by <a href="https://doktor.mx"><strong>doktor.mx</strong></a> &mdash; Directorio medico verificado de Mexico</p>
   </div>
 </footer>
 
