@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía de inicio — Doktor MCP Server | doktor.mx</title>
+  <meta name="description" content="Cómo instalar y configurar el servidor MCP de doktor.mx en Claude Desktop, Claude Code, ChatGPT y otros clientes MCP.">
+  <link rel="canonical" href="https://vanguardiaai.github.io/doktor-mcp-server/guia-inicio.html">
+  <meta property="og:title" content="Guía de inicio — Doktor MCP Server">
+  <meta property="og:description" content="Instala el MCP de doktor.mx en minutos y conecta tu asistente de IA con 56,000+ médicos verificados en México.">
+  <meta property="og:url" content="https://vanguardiaai.github.io/doktor-mcp-server/guia-inicio.html">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="https://doktor.mx" class="logo-link" title="Ir a doktor.mx">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      doktor.mx
+    </a>
+    <button class="menu-toggle" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Menu">&#9776;</button>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="guia-inicio.html" class="active">Guia</a>
+      <a href="herramientas.html">Herramientas</a>
+      <a href="ejemplos.html">Ejemplos</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="breadcrumb">
+    <a href="index.html">Inicio</a> &rsaquo; Guía de inicio
+  </div>
+
+  <section class="hero" style="padding-top:1.5rem">
+    <h1>Guía de inicio rápido</h1>
+    <p>Conecta tu asistente de IA con el <a href="https://doktor.mx" style="color:var(--primary);font-weight:600">directorio médico de doktor.mx</a> en menos de 2 minutos.</p>
+  </section>
+
+  <section class="section">
+    <h2>Requisitos previos</h2>
+    <ul>
+      <li><strong>Node.js 18+</strong> instalado en tu sistema (<a href="https://nodejs.org" rel="nofollow">descargar Node.js</a>)</li>
+      <li>Un cliente MCP compatible: <strong>Claude Desktop</strong>, <strong>Claude Code</strong>, <strong>ChatGPT</strong> u otro</li>
+    </ul>
+    <p>No necesitas API key ni crear cuenta. La API de <a href="https://doktor.mx">doktor.mx</a> es pública y gratuita.</p>
+  </section>
+
+  <section class="section">
+    <h2>Opción 1: Claude Desktop</h2>
+    <p>La forma más sencilla de empezar. Claude Desktop soporta servidores MCP de forma nativa.</p>
+
+    <h3>Paso 1: Localiza el archivo de configuración</h3>
+    <p>Abre la configuración de Claude Desktop y busca el archivo <code>claude_desktop_config.json</code>:</p>
+    <ul>
+      <li><strong>macOS:</strong> <code>~/Library/Application Support/Claude/claude_desktop_config.json</code></li>
+      <li><strong>Windows:</strong> <code>%APPDATA%\Claude\claude_desktop_config.json</code></li>
+    </ul>
+
+    <h3>Paso 2: Agrega el servidor</h3>
+    <p>Agrega la siguiente configuración al archivo. Si ya tienes otros servidores MCP, solo agrega el bloque <code>"doktor"</code> dentro de <code>mcpServers</code>:</p>
+    <pre><code>{
+  "mcpServers": {
+    "doktor": {
+      "command": "npx",
+      "args": ["doktor-mcp-server"]
+    }
+  }
+}</code></pre>
+
+    <h3>Paso 3: Reinicia Claude Desktop</h3>
+    <p>Cierra y vuelve a abrir Claude Desktop. El servidor se conectará automáticamente la primera vez que hagas una consulta médica.</p>
+  </section>
+
+  <section class="section">
+    <h2>Opción 2: Claude Code (CLI)</h2>
+    <p>Si usas Claude Code en la terminal, un solo comando es suficiente:</p>
+    <pre><code>claude mcp add doktor -- npx doktor-mcp-server</code></pre>
+    <p>El servidor queda registrado y disponible para todas tus sesiones futuras de Claude Code.</p>
+  </section>
+
+  <section class="section">
+    <h2>Opción 3: ChatGPT</h2>
+    <p>ChatGPT soporta servidores MCP remotos. Puedes configurar Doktor MCP Server como servidor remoto apuntando al endpoint:</p>
+    <pre><code>https://api.doktor.mx/mcp</code></pre>
+    <p>Consulta la documentación de ChatGPT para los pasos exactos de configuración de servidores MCP.</p>
+  </section>
+
+  <section class="section">
+    <h2>Opción 4: Instalación local con npm</h2>
+    <p>Si prefieres instalar el paquete localmente:</p>
+    <pre><code>npm install doktor-mcp-server</code></pre>
+    <p>O para instalación global:</p>
+    <pre><code>npm install -g doktor-mcp-server</code></pre>
+    <p>Después configura tu cliente MCP para ejecutar <code>doktor-mcp-server</code> (sin <code>npx</code>).</p>
+  </section>
+
+  <section class="section">
+    <h2>Tu primera consulta</h2>
+    <p>Una vez configurado, simplemente habla con tu asistente como lo harías normalmente. Estas son algunas consultas que puedes probar:</p>
+
+    <div class="example-block">
+      <div class="prompt">"Busca un dermatólogo en Guadalajara"</div>
+      <div class="result">El asistente consulta el directorio de <a href="https://doktor.mx/especialidades/dermatologia">dermatólogos en doktor.mx</a> y muestra opciones con calificaciones y datos de contacto.</div>
+    </div>
+
+    <div class="example-block">
+      <div class="prompt">"Necesito un pediatra que acepte seguro GNP en CDMX"</div>
+      <div class="result">Combina búsqueda por especialidad, ciudad y seguro médico para encontrar <a href="https://doktor.mx/especialidades/pediatria">pediatras verificados</a> que acepten GNP.</div>
+    </div>
+
+    <div class="example-block">
+      <div class="prompt">"Verifica la cédula profesional 12345678"</div>
+      <div class="result">Consulta el registro de la SEP para confirmar que la cédula es válida y muestra los datos del profesional.</div>
+    </div>
+
+    <p>Explora más ejemplos en la <a href="ejemplos.html">página de ejemplos</a>, o consulta la <a href="herramientas.html">referencia de herramientas</a> para ver todos los parámetros disponibles.</p>
+  </section>
+
+  <section class="section">
+    <h2>Solución de problemas</h2>
+
+    <h3>El servidor no se conecta</h3>
+    <ul>
+      <li>Verifica que tienes <strong>Node.js 18+</strong> instalado: ejecuta <code>node --version</code></li>
+      <li>Asegúrate de que <code>npx</code> está disponible: ejecuta <code>npx --version</code></li>
+      <li>Si usas Claude Desktop, verifica que el JSON de configuración es válido (sin comas extra, comillas correctas)</li>
+    </ul>
+
+    <h3>Las búsquedas no devuelven resultados</h3>
+    <ul>
+      <li>Prueba con términos más amplios: usa solo la especialidad sin ciudad, o solo el nombre</li>
+      <li>Las especialidades se pueden escribir con o sin acentos: "cardiología" y "cardiologia" funcionan igual</li>
+      <li>Revisa las <a href="https://doktor.mx/especialidades">especialidades disponibles en doktor.mx</a> para ver los nombres exactos</li>
+    </ul>
+  </section>
+
+  <div class="cta-box">
+    <h3>Eres médico? Aparece en los resultados</h3>
+    <p>Registra tu consultorio en doktor.mx y tus pacientes podrán encontrarte desde cualquier asistente de IA.</p>
+    <a href="https://doktor.mx/para-medicos" class="cta-btn">Registrarme en doktor.mx</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="https://doktor.mx">doktor.mx</a>
+      <a href="https://doktor.mx/especialidades">Especialidades</a>
+      <a href="https://doktor.mx/padecimientos">Padecimientos</a>
+      <a href="https://doktor.mx/para-medicos">Para médicos</a>
+      <a href="https://github.com/VanguardiaAI/doktor-mcp-server">GitHub</a>
+      <a href="https://www.npmjs.com/package/doktor-mcp-server">npm</a>
+    </div>
+    <p>Powered by <a href="https://doktor.mx"><strong>doktor.mx</strong></a> &mdash; Directorio médico verificado de México</p>
+  </div>
+</footer>
+
+</body>
+</html>
