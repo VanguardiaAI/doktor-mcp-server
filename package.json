@@ -1,0 +1,44 @@
+{
+  "name": "doktor-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP Server para buscar médicos verificados en México — doktor.mx",
+  "homepage": "https://doktor.mx",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VanguardiaAI/doktor-mcp-server.git"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "healthcare",
+    "mexico",
+    "doctors",
+    "medical",
+    "doktor"
+  ],
+  "author": "VanguardIA <contacto@doktor.mx> (https://doktor.mx)",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "doktor-mcp-server": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsc --watch"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
